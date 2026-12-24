@@ -17,16 +17,6 @@ const studies = [
     ],
   },
   {
-    title: "E-Commerce Brand Cuts Costs 60% with Offshore Team",
-    problem: "Growing operational costs were eating into margins. Customer support and order management needed full-time staff at lower cost.",
-    solution: "We sourced, hired, and onboarded a 12-person offshore team in under 3 weeks — fully integrated with their existing workflows.",
-    results: [
-      { metric: "60%", label: "Cost Reduction" },
-      { metric: "12", label: "Team Members" },
-      { metric: "3 weeks", label: "Setup Time" },
-    ],
-  },
-  {
     title: "Agency Generates 500+ Leads/Month for Clients",
     problem: "A marketing agency couldn't deliver consistent lead generation results for their B2B clients.",
     solution: "We white-labeled our demand generation system, allowing the agency to scale client results without building internal capacity.",
@@ -57,8 +47,8 @@ const CaseStudies = () => (
           <h1 className="font-heading text-4xl md:text-6xl font-bold mb-6">
             Real Results, <span className="text-gradient">Real Growth</span>
           </h1>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
-            See how businesses like yours scaled with iResolve Global.
+          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto text-balance">
+            See how our demand generation work has filled the pipeline for B2B companies.
           </p>
         </motion.div>
 

@@ -13,14 +13,14 @@ const CTASection = () => (
         className="glass rounded-3xl p-12 md:p-16 text-center max-w-4xl mx-auto glow-primary"
       >
         <h2 className="font-heading text-3xl md:text-5xl font-bold mb-4">
-          Ready to Build Your <span className="text-gradient">Revenue Engine</span>?
+          Ready to Automate Your <span className="text-gradient">Workflows</span>?
         </h2>
         <p className="text-muted-foreground text-lg mb-10 max-w-xl mx-auto">
           Book a free 30-minute strategy call. No pitch, just a real conversation about scaling your business.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href="#contact"
+            href="/#contact"
             className="px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5"
           >
             Book Free Strategy Call

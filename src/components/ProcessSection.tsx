@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const steps = [
   { week: "Week 1", title: "Strategy & Discovery", description: "Deep-dive audit of your business, goals, and growth levers. We build the playbook." },
-  { week: "Week 2", title: "Setup & Launch", description: "Deploy systems, hire teams, configure campaigns. Everything goes live." },
+  { week: "Week 2", title: "Setup & Launch", description: "Connect your tools, set up automations, configure campaigns. Everything goes live." },
   { week: "Week 3+", title: "Scale & Optimize", description: "Continuous optimization, reporting, and scaling what works. Growth compounds." },
 ];
 

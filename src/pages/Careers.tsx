@@ -8,7 +8,7 @@ const openings = [
   {
     title: "Sales Development Representative",
     type: "Full-time · Remote",
-    description: "Drive outbound prospecting and qualify opportunities for our revenue engine clients.",
+    description: "Drive outbound prospecting and qualify opportunities for our demand generation clients.",
   },
   {
     title: "Performance Marketing Specialist",
@@ -18,7 +18,7 @@ const openings = [
   {
     title: "Operations Analyst",
     type: "Full-time · Remote",
-    description: "Build dashboards, automate workflows, and optimize processes for offshore teams.",
+    description: "Build dashboards, automate workflows, and streamline processes for small business clients.",
   },
 ];
 
@@ -37,11 +37,11 @@ const Careers = () => (
               <Sparkles className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium">We're hiring</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-              Build the Future of <span className="text-gradient">Growth</span> With Us
+            <h1 className="text-4xl md:text-6xl font-heading font-bold mb-6 text-balance">
+              Build the Future of <span className="text-gradient">Work</span> With Us
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Join a team that's reshaping how businesses scale revenue, operations, and offshore talent.
+              Join a team that's putting AI automation to work for small businesses.
             </p>
           </motion.div>
         </div>
@@ -49,7 +49,7 @@ const Careers = () => (
 
       <section className="py-16 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl font-display font-bold mb-10 text-center">Open Roles</h2>
+          <h2 className="text-3xl font-heading font-bold mb-10 text-center">Open Roles</h2>
           <div className="grid gap-6">
             {openings.map((role, i) => (
               <motion.div
@@ -75,7 +75,7 @@ const Careers = () => (
           </div>
 
           <div className="mt-16 text-center glass rounded-2xl p-10 border border-border/50">
-            <h3 className="text-2xl font-display font-bold mb-3">Don't see your role?</h3>
+            <h3 className="text-2xl font-heading font-bold mb-3">Don't see your role?</h3>
             <p className="text-muted-foreground mb-6">
               We're always looking for exceptional talent. Send us your resume.
             </p>
