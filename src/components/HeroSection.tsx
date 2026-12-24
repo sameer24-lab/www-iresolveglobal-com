@@ -1,79 +1,140 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Megaphone, MessageCircle, Rocket, Settings, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 import AnimatedCounter from "./AnimatedCounter";
-import heroBgVideo from "@/assets/hero-bg-video.mp4.asset.json";
 
 const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20grow%20my%20business%20with%20iResolve%20Global";
 
+const pipeline = [
+  {
+    icon: Rocket,
+    title: "Revenue Engine Setup",
+    detail: "Outbound systems, CRM and pipeline",
+    href: "/solutions/revenue-engine",
+  },
+  {
+    icon: Users,
+    title: "Offshore Team Setup",
+    detail: "Dedicated remote teams, hired and trained",
+    href: "/solutions/offshore-team",
+  },
+  {
+    icon: Megaphone,
+    title: "Demand Generation",
+    detail: "Multi-channel campaigns and booked meetings",
+    href: "/solutions/demand-generation",
+  },
+  {
+    icon: Settings,
+    title: "Business Operations",
+    detail: "Automation, workflows and KPI tracking",
+    href: "/solutions/business-operations",
+  },
+];
+
+const metrics = [
+  { end: 500, suffix: "+", label: "Leads/Month" },
+  { end: 3, suffix: "×", label: "Pipeline Growth" },
+  { end: 60, suffix: "%", label: "Cost Savings" },
+  { end: 3, suffix: " Weeks", label: "Team Ready" },
+];
+
 const HeroSection = () => {
+  const reduceMotion = useReducedMotion();
+  const enter = (delay: number) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay },
+  });
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        src={heroBgVideo.url}
+    <section className="relative lg:min-h-screen flex items-center overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-grid opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
       />
-      <div className="absolute inset-0 bg-background/75 z-0" />
-      <div className="absolute inset-0 bg-gradient-radial z-0" />
 
-      <div className="relative z-10 container mx-auto px-4 text-center pt-24 pb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+      <div className="relative z-10 container mx-auto px-4 lg:px-8 pt-36 pb-16">
+        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
+          <motion.div {...enter(0)}>
+            <p className="text-sm font-semibold text-accent mb-5">Execution-First Business Partner</p>
+            <h1 className="font-heading text-5xl sm:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
+              <span className="block">Connect.</span>
+              <span className="block text-primary">Collaborate.</span>
+              <span className="block">Grow.</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-muted-foreground max-w-lg mb-9 text-balance">
+              We Build Revenue Engines That Scale Your Business
+            </p>
+
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center whitespace-nowrap px-6 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-base hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Book Free Strategy Call
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 py-4 rounded-lg border border-border bg-card/60 font-bold text-base hover:border-primary/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                Chat on WhatsApp
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div {...enter(0.15)} className="relative">
+            {/* Connector: runs between the centres of the first and last icons */}
+            <div aria-hidden="true" className="absolute left-7 top-12 bottom-12 w-px bg-primary/40">
+              <span className="absolute -left-[3px] w-[7px] h-16 -translate-y-1/2 rounded-full bg-gradient-to-b from-transparent via-accent to-transparent animate-pipeline-flow motion-reduce:hidden" />
+            </div>
+
+            <ul className="relative space-y-4">
+              {pipeline.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    to={s.href}
+                    className="group flex items-center gap-4 sm:gap-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="shrink-0 w-14 h-14 rounded-xl bg-card border border-primary/50 flex items-center justify-center group-hover:bg-primary transition-colors">
+                      <s.icon
+                        className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="flex-1 min-w-0 flex items-center justify-between gap-3 rounded-xl border border-border bg-card/80 px-5 py-4 min-h-24 group-hover:border-primary/60 transition-colors">
+                      <span>
+                        <span className="block font-heading text-lg font-semibold">{s.title}</span>
+                        <span className="block text-sm text-muted-foreground mt-0.5">{s.detail}</span>
+                      </span>
+                      <ArrowRight
+                        className="shrink-0 w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+
+        <motion.dl
+          {...enter(0.3)}
+          className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-6 mt-16 pt-8 border-t border-border"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide text-primary border border-primary/30 bg-primary/5 mb-6">
-            EXECUTION-FIRST BUSINESS PARTNER
-          </span>
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-            Connect.<span className="text-gradient">Collaborate</span>.Grow
-          </h1>
-          <p
-            className="font-heading font-bold text-2xl md:text-3xl lg:text-4xl max-w-3xl mx-auto mb-10"
-            style={{
-              color: "hsl(265 85% 78%)",
-              textShadow:
-                "0 0 12px hsl(var(--accent) / 0.8), 0 0 28px hsl(var(--accent) / 0.55), 0 0 48px hsl(var(--accent) / 0.35)",
-            }}
-          >
-            We Build Revenue Engines That Scale Your Business
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <a
-              href="#contact"
-              className="px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5"
-            >
-              Book Free Strategy Call
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 rounded-lg border border-primary/30 text-primary font-bold text-lg hover:bg-primary/10 transition-all hover:-translate-y-0.5"
-            >
-              💬 Chat on WhatsApp
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
-            {[
-              { end: 500, suffix: "+", label: "Leads/Month" },
-              { end: 3, suffix: "×", label: "Pipeline Growth" },
-              { end: 60, suffix: "%", label: "Cost Savings" },
-              { end: 3, suffix: " Weeks", label: "Team Ready" },
-            ].map((m) => (
-              <div key={m.label} className="glass rounded-xl p-4">
-                <div className="text-2xl md:text-3xl font-heading font-bold text-primary">
-                  <AnimatedCounter end={m.end} suffix={m.suffix} />
-                </div>
-                <div className="text-xs text-muted-foreground mt-1">{m.label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+          {metrics.map((m) => (
+            <div key={m.label} className="flex flex-col-reverse">
+              <dt className="text-sm text-muted-foreground mt-1">{m.label}</dt>
+              <dd className="text-3xl md:text-4xl font-heading font-bold tabular-nums">
+                <AnimatedCounter end={m.end} suffix={m.suffix} />
+              </dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
