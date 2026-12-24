@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Megaphone, Globe, CalendarCheck, BarChart, Layers, Zap } from "lucide-react";
+import { Megaphone, Target, Globe, CalendarCheck, BarChart, Layers, Zap } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -12,9 +12,9 @@ const features = [
     description: "Orchestrated campaigns across email, LinkedIn, paid ads, and content — reaching prospects wherever they are.",
   },
   {
-    icon: Megaphone,
-    title: "500+ Prospects/Month",
-    description: "Consistent top-of-funnel activity that keeps your pipeline full with qualified prospects every month.",
+    icon: Target,
+    title: "Intelligence Platform",
+    description: "Identifies and prioritizes the right accounts to target, so your campaigns focus on the buyers who matter most.",
   },
   {
     icon: CalendarCheck,
@@ -65,7 +65,7 @@ const DemandGeneration = () => (
             Demand <span className="text-gradient">Generation</span>
           </h1>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10">
-            Drive awareness, fill your pipeline, and book meetings with multi-channel demand generation campaigns that deliver results.
+            Our Intelligence Platform identifies and prioritizes the right accounts, then multi-channel campaigns turn them into booked meetings.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="/#contact" className="px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5">

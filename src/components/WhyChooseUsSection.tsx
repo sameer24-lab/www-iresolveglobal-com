@@ -36,7 +36,7 @@ const values = [
     icon: RefreshCw,
     title: "Flexible Engagement",
     description:
-      "We adapt our engagement to your needs — whether it's a short-term project, ongoing support, or building a dedicated team from scratch.",
+      "We adapt our engagement to your needs — whether it's a short-term project, ongoing support, or an automation built from scratch.",
   },
 ];
 
@@ -45,7 +45,7 @@ const scrollingTags = [
   "Growth Consulting",
   "Execution Support",
   "Dedicated Support",
-  "Offshore Teams",
+  "AI Automation",
   "Smart Insights",
   "Customizable Plans",
   "Intelligent Spending",

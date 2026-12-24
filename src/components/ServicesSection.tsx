@@ -1,55 +1,47 @@
 import { motion } from "framer-motion";
-import { Rocket, Users, Megaphone, Settings, ArrowRight } from "lucide-react";
+import { ArrowRight, Bot, PiggyBank, Target, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const services = [
   {
-    icon: Rocket,
-    title: "Revenue Engine Setup",
+    id: "ai-workflow-automation",
+    icon: Bot,
+    title: "AI Workflow Automation",
     description:
-      "Build a predictable revenue machine with outbound systems, CRM automation, and lead generation frameworks.",
-    tags: [
-      "Outbound Campaigns (Email, LinkedIn, Calling)",
-      "CRM + Pipeline Setup",
-      "Lead Generation Systems",
-    ],
-    href: "/solutions/revenue-engine",
+      "Hand repetitive work to AI agents that move data, follow up and complete multi-step tasks across the tools you already use.",
+    tags: ["Agentic AI", "Connected Tools", "Automated Follow-Ups"],
+    href: "/#contact",
+    cta: "Talk to Us",
   },
   {
-    icon: Users,
-    title: "Offshore Team Setup",
-    description:
-      "Scale your operations with dedicated remote teams — hired, trained, and managed for peak performance.",
-    tags: [
-      "60% Cost Savings",
-      "Hiring + Onboarding in 3 Weeks",
-      "Dedicated Remote Teams",
-    ],
-    href: "/solutions/offshore-team",
-  },
-  {
-    icon: Megaphone,
+    id: "demand-generation",
+    icon: Target,
     title: "Demand Generation",
     description:
-      "Drive awareness, fill your pipeline, and book meetings with multi-channel demand generation campaigns.",
-    tags: [
-      "Multi-Channel Campaigns",
-      "500+ Prospects/Month",
-      "Meeting Booking Systems",
-    ],
+      "Powered by our Intelligence Platform, which identifies and prioritizes the right accounts to target, so your campaigns reach the buyers who matter most.",
+    tags: ["Intelligence Platform", "Account Prioritization", "Multi-Channel Campaigns"],
     href: "/solutions/demand-generation",
+    cta: "Learn More",
   },
   {
-    icon: Settings,
-    title: "Business Operations",
+    id: "cost-optimization",
+    icon: PiggyBank,
+    title: "Marketing & Sales Cost Optimization",
     description:
-      "Streamline your processes, automate workflows, and track KPIs to run a lean, scalable operation.",
-    tags: [
-      "Process Optimization",
-      "Automation + Workflows",
-      "KPI Tracking",
-    ],
-    href: "/solutions/business-operations",
+      "See where your marketing and sales budget goes, cut what isn't working, and automate the manual effort behind every deal.",
+    tags: ["Spend Review", "Tool Consolidation", "Sales Automation"],
+    href: "/#contact",
+    cta: "Talk to Us",
+  },
+  {
+    id: "process-streamlining",
+    icon: Workflow,
+    title: "Process Streamlining",
+    description:
+      "Map how work really gets done, remove the bottlenecks, and give your team simpler processes that hold up as you grow.",
+    tags: ["Process Mapping", "Fewer Handoffs", "KPI Tracking"],
+    href: "/#contact",
+    cta: "Talk to Us",
   },
 ];
 
@@ -66,15 +58,17 @@ const ServicesSection = () => (
         <h2 className="font-heading text-3xl md:text-5xl font-bold mb-4">
           Our <span className="text-gradient">Solutions</span>
         </h2>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Everything you need to build, scale, and dominate your market.
+        <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-balance">
+          AI automation that saves small businesses time and money, and helps them grow.
         </p>
       </motion.div>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
         {services.map((s, i) => (
           <motion.div
-            key={s.title}
+            key={s.id}
+            id={s.id}
+            className="scroll-mt-32"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -106,7 +100,7 @@ const ServicesSection = () => (
               </div>
 
               <div className="flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
-                Learn More <ArrowRight className="w-4 h-4" />
+                {s.cta} <ArrowRight className="w-4 h-4" />
               </div>
             </Link>
           </motion.div>

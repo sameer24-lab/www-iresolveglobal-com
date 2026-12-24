@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Megaphone, MessageCircle, Rocket, Settings, Users } from "lucide-react";
+import { ArrowRight, Bot, MessageCircle, PiggyBank, Target, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 import AnimatedCounter from "./AnimatedCounter";
 
@@ -7,36 +7,36 @@ const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20gr
 
 const pipeline = [
   {
-    icon: Rocket,
-    title: "Revenue Engine Setup",
-    detail: "Outbound systems, CRM and pipeline",
-    href: "/solutions/revenue-engine",
+    icon: Bot,
+    title: "AI Workflow Automation",
+    detail: "AI agents that handle repetitive work",
+    href: "/#ai-workflow-automation",
   },
   {
-    icon: Users,
-    title: "Offshore Team Setup",
-    detail: "Dedicated remote teams, hired and trained",
-    href: "/solutions/offshore-team",
-  },
-  {
-    icon: Megaphone,
+    icon: Target,
     title: "Demand Generation",
-    detail: "Multi-channel campaigns and booked meetings",
-    href: "/solutions/demand-generation",
+    detail: "Our Intelligence Platform finds the right accounts",
+    href: "/#demand-generation",
   },
   {
-    icon: Settings,
-    title: "Business Operations",
-    detail: "Automation, workflows and KPI tracking",
-    href: "/solutions/business-operations",
+    icon: PiggyBank,
+    title: "Marketing & Sales Cost Optimization",
+    detail: "Spend less to win each customer",
+    href: "/#cost-optimization",
+  },
+  {
+    icon: Workflow,
+    title: "Process Streamlining",
+    detail: "Fewer steps, handoffs and delays",
+    href: "/#process-streamlining",
   },
 ];
 
 const metrics = [
   { end: 500, suffix: "+", label: "Leads/Month" },
   { end: 3, suffix: "×", label: "Pipeline Growth" },
-  { end: 60, suffix: "%", label: "Cost Savings" },
-  { end: 3, suffix: " Weeks", label: "Team Ready" },
+  { end: 30, suffix: " Min", label: "Free Strategy Call" },
+  { end: 2, suffix: " Hours", label: "Reply Time" },
 ];
 
 const HeroSection = () => {
@@ -57,14 +57,14 @@ const HeroSection = () => {
       <div className="relative z-10 container mx-auto px-4 lg:px-8 pt-36 pb-16">
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
           <motion.div {...enter(0)}>
-            <p className="text-sm font-semibold text-accent mb-5">Execution-First Business Partner</p>
-            <h1 className="font-heading text-5xl sm:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
-              <span className="block">Connect.</span>
-              <span className="block text-primary">Collaborate.</span>
+            <p className="text-sm font-semibold text-accent mb-5">AI Workflow Automation for Small Businesses</p>
+            <h1 className="font-heading text-[clamp(2.25rem,12vw,3rem)] sm:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
+              <span className="block">Automate Work.</span>
+              <span className="block text-primary">Cut Costs.</span>
               <span className="block">Grow.</span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-lg mb-9 text-balance">
-              We Build Revenue Engines That Scale Your Business
+              We put agentic AI to work on your repetitive tasks, lower your marketing and sales costs, and streamline the way your business runs.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">

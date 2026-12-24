@@ -6,9 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import RevenueEngine from "./pages/RevenueEngine.tsx";
-import OffshoreTeam from "./pages/OffshoreTeam.tsx";
 import DemandGeneration from "./pages/DemandGeneration.tsx";
-import BusinessOperations from "./pages/BusinessOperations.tsx";
 import CaseStudies from "./pages/CaseStudies.tsx";
 import Careers from "./pages/Careers.tsx";
 import About from "./pages/About.tsx";
@@ -26,9 +24,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/solutions/revenue-engine" element={<RevenueEngine />} />
-          <Route path="/solutions/offshore-team" element={<OffshoreTeam />} />
           <Route path="/solutions/demand-generation" element={<DemandGeneration />} />
-          <Route path="/solutions/business-operations" element={<BusinessOperations />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/about" element={<About />} />

@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, Rocket, Users, Megaphone, Settings } from "lucide-react";
+import { Menu, X, ChevronDown, Bot, PiggyBank, Target, Workflow } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo-updated.png";
 
 const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20grow%20my%20business%20with%20iResolve%20Global";
 
 const solutionLinks = [
-  { label: "Revenue Engine Setup", href: "/solutions/revenue-engine", icon: Rocket },
-  { label: "Offshore Team Setup", href: "/solutions/offshore-team", icon: Users },
-  { label: "Demand Generation", href: "/solutions/demand-generation", icon: Megaphone },
-  { label: "Business Operations", href: "/solutions/business-operations", icon: Settings },
+  { label: "AI Workflow Automation", href: "/#ai-workflow-automation", icon: Bot },
+  { label: "Demand Generation", href: "/solutions/demand-generation", icon: Target },
+  { label: "Marketing & Sales Cost Optimization", href: "/#cost-optimization", icon: PiggyBank },
+  { label: "Process Streamlining", href: "/#process-streamlining", icon: Workflow },
 ];
 
 const navLinks = [
@@ -102,7 +102,7 @@ const Header = () => {
                             className="flex items-center gap-3 px-4 py-3 text-sm text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
                             onClick={() => setSolutionsOpen(false)}
                           >
-                            <s.icon className="w-4 h-4 text-primary" />
+                            <s.icon className="w-4 h-4 shrink-0 text-primary" />
                             {s.label}
                           </Link>
                         ))}
@@ -196,7 +196,7 @@ const Header = () => {
                                 onClick={() => setMobileOpen(false)}
                                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-2"
                               >
-                                <s.icon className="w-4 h-4 text-primary" />
+                                <s.icon className="w-4 h-4 shrink-0 text-primary" />
                                 {s.label}
                               </Link>
                             ))}
