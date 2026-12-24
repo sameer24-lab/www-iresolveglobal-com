@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 
 const steps = [
   { week: "Week 1", title: "Strategy & Discovery", description: "Deep-dive audit of your business, goals, and growth levers. We build the playbook." },
-  { week: "Week 2", title: "Setup & Launch", description: "Connect your tools, set up automations, configure campaigns. Everything goes live." },
-  { week: "Week 3+", title: "Scale & Optimize", description: "Continuous optimization, reporting, and scaling what works. Growth compounds." },
+  { week: "Week 2", title: "Setup & Build", description: "Connect your tools, then build and test the first automation." },
+  { week: "Week 3+", title: "Launch & Improve", description: "Go live after testing, check the results, and improve what needs work." },
 ];
 
 const ProcessSection = () => (
@@ -19,7 +19,7 @@ const ProcessSection = () => (
         <h2 className="font-heading text-3xl md:text-5xl font-bold mb-4">
           Your <span className="text-gradient">Growth Timeline</span>
         </h2>
-        <p className="text-muted-foreground text-lg">From strategy to scale in weeks, not months.</p>
+        <p className="text-muted-foreground text-lg">From first call to a working automation in weeks, not months.</p>
       </motion.div>
 
       <div className="max-w-3xl mx-auto relative">

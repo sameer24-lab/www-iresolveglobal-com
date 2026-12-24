@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
+import PageMeta from "@/components/PageMeta";
 import HeroSection from "@/components/HeroSection";
-import SocialProofStrip from "@/components/SocialProofStrip";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
@@ -14,6 +14,11 @@ import ExitIntentPopup from "@/components/ExitIntentPopup";
 
 const Index = () => (
   <div className="relative min-h-screen overflow-x-clip">
+    <PageMeta
+      title="iResolve Global | AI Workflow Automation for IT Firms"
+      description="iResolve Global builds AI automations for IT firms and small organizations, starting with lead and proposal follow-up. You work directly with the founder."
+      path="/"
+    />
     {/* Page-wide background: still, so the hero pipeline is the only thing moving */}
     <div
       aria-hidden="true"
@@ -27,8 +32,7 @@ const Index = () => (
     <div className="relative z-10">
       <Header />
       <HeroSection />
-      <SocialProofStrip />
-      <AboutSection />
+      <AboutSection hideStepsOnPhone />
       <ServicesSection />
       <WhyChooseUsSection />
       <ComparisonSection />

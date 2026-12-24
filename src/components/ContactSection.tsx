@@ -1,9 +1,7 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Mail, MessageCircle, Calendar, Send, CheckCircle2 } from "lucide-react";
-
-const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20grow%20my%20business%20with%20iResolve%20Global";
-const CALENDLY_URL = "https://calendly.com/sameer-singh-iresolveglobal";
+import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/site";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", company: "", phone: "", message: "" });
@@ -46,7 +44,7 @@ const ContactSection = () => {
       const body = encodeURIComponent(
         `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\nCompany: ${form.company.trim() || "N/A"}\nPhone: ${form.phone.trim() || "N/A"}\n\nMessage:\n${form.message.trim()}`
       );
-      window.open(`mailto:info@iresolveglobal.com?subject=${subject}&body=${body}`, "_blank");
+      window.location.href = `mailto:info@iresolveglobal.com?subject=${subject}&body=${body}`;
       setSubmitted(true);
     }
   };
@@ -68,7 +66,7 @@ const ContactSection = () => {
           <h2 className="font-heading text-3xl md:text-5xl font-bold mb-4">
             Let's <span className="text-gradient">Talk Growth</span>
           </h2>
-          <p className="text-muted-foreground text-lg">Get in touch — we reply within 2 hours.</p>
+          <p className="text-muted-foreground text-lg">Get in touch. We reply within 1 working day.</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
@@ -105,62 +103,79 @@ const ContactSection = () => {
                   className="glass rounded-2xl p-10 text-center"
                 >
                   <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" />
-                  <h3 className="font-heading text-xl font-bold mb-2">Message Sent!</h3>
-                  <p className="text-muted-foreground text-sm mb-4">We'll get back to you within 2 hours.</p>
+                  <h3 className="font-heading text-xl font-bold mb-2">One More Step</h3>
+                  <p className="text-muted-foreground text-sm mb-4">Your message is ready in your email app. Press send there and we reply within 1 working day. If nothing opened, write to info@iresolveglobal.com.</p>
                   <button
                     onClick={() => { setSubmitted(false); setForm({ name: "", email: "", company: "", phone: "", message: "" }); }}
                     className="text-sm text-primary hover:underline"
                   >
-                    Send another message
+                    Write another message
                   </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
+                      <label htmlFor="contact-name" className="block text-sm font-medium mb-1.5">Full name *</label>
                       <input
                         type="text"
-                        placeholder="Full Name *"
+                        id="contact-name"
+                        autoComplete="name"
+                        aria-invalid={!!errors.name}
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                        className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-base"
                       />
                       {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
                     </div>
                     <div>
+                      <label htmlFor="contact-email" className="block text-sm font-medium mb-1.5">Email address *</label>
                       <input
                         type="email"
-                        placeholder="Email Address *"
+                        id="contact-email"
+                        autoComplete="email"
+                        aria-invalid={!!errors.email}
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                        className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-base"
                       />
                       {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
                     </div>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      placeholder="Company"
-                      value={form.company}
-                      onChange={(e) => setForm({ ...form, company: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
-                    />
-                    <input
-                      type="tel"
-                      placeholder="Phone Number"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
-                    />
+                    <div>
+                      <label htmlFor="contact-company" className="block text-sm font-medium mb-1.5">Company</label>
+                      <input
+                        type="text"
+                        id="contact-company"
+                        autoComplete="organization"
+                        aria-invalid={!!errors.company}
+                        value={form.company}
+                        onChange={(e) => setForm({ ...form, company: e.target.value })}
+                        className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-base"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-phone" className="block text-sm font-medium mb-1.5">Phone number</label>
+                      <input
+                        type="tel"
+                        id="contact-phone"
+                        autoComplete="tel"
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-base"
+                      />
+                    </div>
                   </div>
                   <div>
+                    <label htmlFor="contact-message" className="block text-sm font-medium mb-1.5">What would you like to automate or improve? *</label>
                     <textarea
-                      placeholder="Tell us about your growth goals... *"
+                      id="contact-message"
+                      aria-invalid={!!errors.message}
                       rows={4}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm resize-none"
+                      className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-base resize-none"
                     />
                     {errors.message && <p className="text-destructive text-xs mt-1">{errors.message}</p>}
                   </div>
@@ -169,7 +184,7 @@ const ContactSection = () => {
                     className="w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
                   >
                     <Send className="w-5 h-5" />
-                    Send Message
+                    Continue in Your Email App
                   </button>
                 </form>
               )
@@ -202,7 +217,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <div className="font-heading font-bold text-lg">Chat on WhatsApp</div>
-                <div className="text-sm text-muted-foreground">Fastest way to reach us — reply in minutes</div>
+                <div className="text-sm text-muted-foreground">Send us a message on WhatsApp</div>
               </div>
             </a>
 

@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react";
 const rows = [
   { feature: "Execution-first approach", us: true, them: false },
   { feature: "Full pipeline ownership", us: true, them: false },
-  { feature: "Dedicated account manager", us: true, them: false },
+  { feature: "Work directly with the founder", us: true, them: false },
   { feature: "Multi-channel campaigns", us: true, them: false },
   { feature: "Long contracts required", us: false, them: true },
   { feature: "Just advisory, no execution", us: false, them: true },

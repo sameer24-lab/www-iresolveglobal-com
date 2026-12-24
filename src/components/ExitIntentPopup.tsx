@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-
-const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20grow%20my%20business%20with%20iResolve%20Global";
+import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/site";
 
 const ExitIntentPopup = () => {
   const [show, setShow] = useState(false);
@@ -38,22 +37,24 @@ const ExitIntentPopup = () => {
           >
             <button
               onClick={() => setShow(false)}
-              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
+              aria-label="Close"
+              className="absolute top-1 right-1 w-11 h-11 flex items-center justify-center text-muted-foreground hover:text-foreground"
             >
               <X size={20} />
             </button>
-            <div className="text-4xl mb-4">🚀</div>
-            <h3 className="font-heading text-2xl font-bold mb-2">Wait — Don't Leave Yet!</h3>
+            <h3 className="font-heading text-2xl font-bold mb-2">Before You Go</h3>
             <p className="text-muted-foreground text-sm mb-6">
-              Get a free strategy call and discover how we can 3× your pipeline in 60 days.
+              Book a free 30-minute call and tell us which repetitive task takes most of your time. No pitch, just a real conversation.
             </p>
             <div className="flex flex-col gap-3">
               <a
-                href="#contact"
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setShow(false)}
                 className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-bold hover:shadow-lg hover:shadow-primary/25 transition-all"
               >
-                Get Free Strategy Call
+                Book Free Strategy Call
               </a>
               <a
                 href={WHATSAPP_URL}

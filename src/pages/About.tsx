@@ -1,20 +1,26 @@
 import { motion } from "framer-motion";
 import { Target, Eye, Heart, Users } from "lucide-react";
 import Header from "@/components/Header";
+import PageMeta from "@/components/PageMeta";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AboutSection from "@/components/AboutSection";
 import CTASection from "@/components/CTASection";
 
 const values = [
-  { icon: Target, title: "Mission", description: "Help small businesses do more with less by putting agentic AI to work on everyday workflows, marketing and sales." },
-  { icon: Eye, title: "Vision", description: "To make practical AI automation something every small business can use, not just large companies." },
+  { icon: Target, title: "Mission", description: "Help IT firms and small organizations do more with less by putting agentic AI to work on everyday workflows, marketing and sales." },
+  { icon: Eye, title: "Vision", description: "To make practical AI automation something every small organization can use, not just large companies." },
   { icon: Heart, title: "Values", description: "Ownership, transparency, and speed. We treat your business as our own and execute with relentless focus." },
-  { icon: Users, title: "People", description: "A global team of strategists, marketers, and operators committed to delivering real impact, not slides." },
+  { icon: Users, title: "People", description: "iResolve Global is founder-led and supported by AI tools. You work directly with the person doing the work." },
 ];
 
 const About = () => (
   <div className="min-h-screen bg-background">
+    <PageMeta
+      title="About | iResolve Global"
+      description="iResolve Global is a founder-led AI workflow automation partner for IT firms and small organizations."
+      path="/about"
+    />
     <Header />
     <main>
       <section className="pt-40 pb-16 px-4">
@@ -27,7 +33,7 @@ const About = () => (
               We Build <span className="text-gradient">AI Automation</span>, Not Decks
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              iResolve Global is an AI workflow automation partner for small businesses. We automate repetitive work, cut marketing and sales costs, and streamline the processes that slow you down.
+              iResolve Global is an AI workflow automation partner for IT firms and small organizations. We automate repetitive work, cut marketing and sales costs, and streamline the processes that slow you down.
             </p>
           </motion.div>
         </div>

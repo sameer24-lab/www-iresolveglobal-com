@@ -9,6 +9,7 @@ import DemandGeneration from "./pages/DemandGeneration.tsx";
 import CaseStudies from "./pages/CaseStudies.tsx";
 import Careers from "./pages/Careers.tsx";
 import About from "./pages/About.tsx";
+import ITFirms from "./pages/ITFirms.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/solutions/revenue-engine" element={<Navigate to="/#solutions" replace />} />
           <Route path="/solutions/demand-generation" element={<DemandGeneration />} />
+          <Route path="/it-firms" element={<ITFirms />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/about" element={<About />} />
