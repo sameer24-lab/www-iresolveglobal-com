@@ -7,8 +7,8 @@ import AboutSection from "@/components/AboutSection";
 import CTASection from "@/components/CTASection";
 
 const values = [
-  { icon: Target, title: "Mission", description: "Empower businesses to scale revenue, operations, and teams with execution-first solutions that drive measurable growth." },
-  { icon: Eye, title: "Vision", description: "To be the trusted growth partner for ambitious companies worldwide—turning complex challenges into clear outcomes." },
+  { icon: Target, title: "Mission", description: "Help small businesses do more with less by putting agentic AI to work on everyday workflows, marketing and sales." },
+  { icon: Eye, title: "Vision", description: "To make practical AI automation something every small business can use, not just large companies." },
   { icon: Heart, title: "Values", description: "Ownership, transparency, and speed. We treat your business as our own and execute with relentless focus." },
   { icon: Users, title: "People", description: "A global team of strategists, marketers, and operators committed to delivering real impact, not slides." },
 ];
@@ -23,11 +23,11 @@ const About = () => (
             <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 text-primary text-xs font-semibold tracking-widest uppercase mb-6">
               About iResolve Global
             </span>
-            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-              We Build <span className="text-gradient">Growth Engines</span>, Not Decks
+            <h1 className="text-4xl md:text-6xl font-heading font-bold mb-6 text-balance">
+              We Build <span className="text-gradient">AI Automation</span>, Not Decks
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              iResolve Global is a growth partner for businesses that want results, not theories. We design, build, and execute revenue systems that scale.
+              iResolve Global is an AI workflow automation partner for small businesses. We automate repetitive work, cut marketing and sales costs, and streamline the processes that slow you down.
             </p>
           </motion.div>
         </div>
