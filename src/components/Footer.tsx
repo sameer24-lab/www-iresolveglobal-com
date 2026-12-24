@@ -13,6 +13,7 @@ const Footer = () => (
           <a href="/#solutions" className="inline-flex items-center min-h-11 hover:text-primary transition-colors">Solutions</a>
           <Link to="/it-firms" className="inline-flex items-center min-h-11 hover:text-primary transition-colors">For IT Firms</Link>
           <Link to="/case-studies" className="inline-flex items-center min-h-11 hover:text-primary transition-colors">Case Studies</Link>
+          <Link to="/blog" className="inline-flex items-center min-h-11 hover:text-primary transition-colors">Blog</Link>
           <Link to="/careers" className="inline-flex items-center min-h-11 hover:text-primary transition-colors">Careers</Link>
           <Link to="/#contact" className="inline-flex items-center min-h-11 hover:text-primary transition-colors">Contact</Link>
         </div>
