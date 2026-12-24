@@ -29,7 +29,7 @@ const badges = [
   { icon: ListChecks, label: "Fast Execution" },
 ];
 
-const AboutSection = () => (
+const AboutSection = ({ hideStepsOnPhone = false }: { hideStepsOnPhone?: boolean }) => (
   <section id="execution" className="py-24 relative overflow-hidden">
     {/* Decorative glow */}
     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
@@ -40,7 +40,7 @@ const AboutSection = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center mb-16"
+        className={`text-center ${hideStepsOnPhone ? "mb-8 md:mb-16" : "mb-16"}`}
       >
         <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 text-primary text-xs font-semibold tracking-widest uppercase mb-6">
           Execution-First Approach
@@ -54,7 +54,7 @@ const AboutSection = () => (
         </p>
       </motion.div>
 
-      <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
+      <div className={`${hideStepsOnPhone ? "hidden md:grid" : "grid"} md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16`}>
         {steps.map((step, i) => (
           <motion.div
             key={step.title}

@@ -12,7 +12,7 @@ const values = [
     icon: Star,
     title: "Accountability Driven",
     description:
-      "We take full responsibility for your challenges, treating them as our own and staying accountable until the desired outcomes are achieved.",
+      "We agree the scope, price and success measures in writing, then tell you plainly how the work is going.",
   },
   {
     icon: Lightbulb,
@@ -44,7 +44,7 @@ const scrollingTags = [
   "Sales Enablement",
   "Growth Consulting",
   "Execution Support",
-  "Dedicated Support",
+  "Direct Founder Support",
   "AI Automation",
   "Smart Insights",
   "Customizable Plans",
@@ -79,7 +79,7 @@ const WhyChooseUsSection = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="glass rounded-2xl p-8 group hover:border-primary/30 transition-all duration-500"
+            className={`${i > 2 ? "hidden md:block " : ""}glass rounded-2xl p-8 group hover:border-primary/30 transition-all duration-500`}
           >
             <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
               <v.icon className="w-6 h-6 text-primary" />

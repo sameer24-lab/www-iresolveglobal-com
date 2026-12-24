@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
-
-const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20grow%20my%20business%20with%20iResolve%20Global";
+import { WHATSAPP_URL } from "@/lib/site";
 
 const FloatingWhatsApp = () => (
   <motion.a

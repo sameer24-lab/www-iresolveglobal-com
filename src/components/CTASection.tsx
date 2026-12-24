@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-
-const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20grow%20my%20business%20with%20iResolve%20Global";
+import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/site";
 
 const CTASection = () => (
   <section className="py-24 relative overflow-hidden">
@@ -20,7 +19,9 @@ const CTASection = () => (
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href="/#contact"
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5"
           >
             Book Free Strategy Call

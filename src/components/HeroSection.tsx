@@ -1,9 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Bot, MessageCircle, PiggyBank, Target, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
-import AnimatedCounter from "./AnimatedCounter";
+import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/site";
 
-const WHATSAPP_URL = "https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20grow%20my%20business%20with%20iResolve%20Global";
 
 const pipeline = [
   {
@@ -33,10 +32,9 @@ const pipeline = [
 ];
 
 const metrics = [
-  { end: 500, suffix: "+", label: "Leads/Month" },
-  { end: 3, suffix: "×", label: "Pipeline Growth" },
-  { end: 30, suffix: " Min", label: "Free Strategy Call" },
-  { end: 2, suffix: " Hours", label: "Reply Time" },
+  { value: "3×", label: "Pipeline growth for a SaaS client" },
+  { value: "30 Min", label: "Free strategy call" },
+  { value: "1 Working Day", label: "Reply time" },
 ];
 
 const HeroSection = () => {
@@ -57,19 +55,21 @@ const HeroSection = () => {
       <div className="relative z-10 container mx-auto px-4 lg:px-8 pt-36 pb-16">
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
           <motion.div {...enter(0)}>
-            <p className="text-sm font-semibold text-accent mb-5">AI Workflow Automation for Small Businesses</p>
+            <p className="text-sm font-semibold text-accent mb-5">AI Workflow Automation for IT Firms and Small Organizations</p>
             <h1 className="font-heading text-[clamp(2.25rem,12vw,3rem)] sm:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
               <span className="block">Automate Work.</span>
               <span className="block text-primary">Cut Costs.</span>
               <span className="block">Grow.</span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-lg mb-9 text-balance">
-              We put agentic AI to work on your repetitive tasks, lower your marketing and sales costs, and streamline the way your business runs.
+              We build AI automations that handle repetitive work, starting with the lead and proposal <span className="whitespace-nowrap">follow-up</span> your team doesn't have time for.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <a
-                href="#contact"
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center whitespace-nowrap px-6 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-base hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Book Free Strategy Call
@@ -124,14 +124,12 @@ const HeroSection = () => {
 
         <motion.dl
           {...enter(0.3)}
-          className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-6 mt-16 pt-8 border-t border-border"
+          className="grid sm:grid-cols-3 gap-y-6 gap-x-6 mt-16 pt-8 border-t border-border"
         >
           {metrics.map((m) => (
             <div key={m.label} className="flex flex-col-reverse">
               <dt className="text-sm text-muted-foreground mt-1">{m.label}</dt>
-              <dd className="text-3xl md:text-4xl font-heading font-bold tabular-nums">
-                <AnimatedCounter end={m.end} suffix={m.suffix} />
-              </dd>
+              <dd className="text-3xl md:text-4xl font-heading font-bold tabular-nums">{m.value}</dd>
             </div>
           ))}
         </motion.dl>

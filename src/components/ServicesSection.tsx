@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Bot, PiggyBank, Target, Workflow } from "lucide-react";
+import { ArrowRight, Bot, MailCheck, PiggyBank, Target, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const services = [
@@ -59,8 +59,35 @@ const ServicesSection = () => (
           Our <span className="text-gradient">Solutions</span>
         </h2>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-balance">
-          AI automation that saves small businesses time and money, and helps them grow.
+          Start with one automation for a fixed price. Add more when it proves useful.
         </p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="max-w-5xl mx-auto mb-6"
+      >
+        <Link
+          to="/it-firms"
+          className="group flex flex-col md:flex-row md:items-center gap-6 rounded-2xl border border-primary/50 bg-card p-8 hover:border-primary transition-colors"
+        >
+          <div className="w-12 h-12 shrink-0 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+            <MailCheck className="w-6 h-6 text-primary" />
+          </div>
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-accent mb-1">For IT firms: start here</p>
+            <h3 className="font-heading text-2xl font-bold mb-2">Lead and Proposal Follow-Up</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Every new enquiry and open proposal is logged, the reply is drafted for your approval, and reminders keep going until the buyer says yes or no.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 text-primary text-sm font-semibold shrink-0">
+            See how it works <ArrowRight className="w-4 h-4" />
+          </div>
+        </Link>
       </motion.div>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
