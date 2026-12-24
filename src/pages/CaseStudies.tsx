@@ -1,35 +1,27 @@
 import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import Header from "@/components/Header";
+import PageMeta from "@/components/PageMeta";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import CTASection from "@/components/CTASection";
 
 const studies = [
   {
-    title: "SaaS Company Scales Pipeline 3× in 60 Days",
-    problem: "A B2B SaaS startup was struggling with inconsistent lead flow. Their sales team had capacity but no pipeline to work.",
-    solution: "We deployed a multi-channel outbound engine — email sequences, LinkedIn outreach, and cold calling — with a fully configured CRM pipeline.",
-    results: [
-      { metric: "3×", label: "Pipeline Growth" },
-      { metric: "500+", label: "Leads Generated" },
-      { metric: "60 days", label: "Time to Results" },
-    ],
-  },
-  {
-    title: "Agency Generates 500+ Leads/Month for Clients",
-    problem: "A marketing agency couldn't deliver consistent lead generation results for their B2B clients.",
-    solution: "We white-labeled our demand generation system, allowing the agency to scale client results without building internal capacity.",
-    results: [
-      { metric: "500+", label: "Monthly Leads" },
-      { metric: "8", label: "Clients Scaled" },
-      { metric: "45%", label: "Close Rate Increase" },
-    ],
+    title: "SaaS Company Grows Its Pipeline 3×",
+    problem: "A B2B SaaS startup had inconsistent lead flow. Its sales team had capacity but not enough pipeline to work.",
+    solution: "We set up outbound across email, LinkedIn and phone, with a configured CRM pipeline.",
+    results: [{ metric: "3×", label: "Pipeline growth" }],
   },
 ];
 
 const CaseStudies = () => (
   <div className="min-h-screen">
+    <PageMeta
+      title="Case Studies | iResolve Global"
+      description="See what iResolve Global did for its clients and what changed."
+      path="/case-studies"
+    />
     <Header />
     <section className="pt-32 pb-20 relative">
       <div className="absolute inset-0 bg-grid opacity-30" />
@@ -48,7 +40,7 @@ const CaseStudies = () => (
             Real Results, <span className="text-gradient">Real Growth</span>
           </h1>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto text-balance">
-            See how our demand generation work has filled the pipeline for B2B companies.
+            See what we did for our clients and what changed.
           </p>
         </motion.div>
 
@@ -76,7 +68,7 @@ const CaseStudies = () => (
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border">
+                <div className="pt-6 border-t border-border">
                   {s.results.map((r) => (
                     <div key={r.label} className="text-center">
                       <div className="text-2xl md:text-3xl font-heading font-bold text-primary">{r.metric}</div>

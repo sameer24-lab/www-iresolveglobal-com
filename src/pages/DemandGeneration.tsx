@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import { Megaphone, Target, Globe, CalendarCheck, BarChart, Layers, Zap } from "lucide-react";
 import Header from "@/components/Header";
+import PageMeta from "@/components/PageMeta";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import CTASection from "@/components/CTASection";
+import { CALENDLY_URL } from "@/lib/site";
 
 const features = [
   {
@@ -39,14 +41,16 @@ const features = [
 ];
 
 const results = [
-  { metric: "500+", label: "Prospects/Month" },
-  { metric: "3×", label: "Pipeline Growth" },
-  { metric: "45%", label: "Open Rates" },
-  { metric: "8+", label: "Channels Used" },
+  { metric: "3×", label: "Pipeline growth for a SaaS client" },
 ];
 
 const DemandGeneration = () => (
   <div className="min-h-screen">
+    <PageMeta
+      title="Demand Generation | iResolve Global"
+      description="Our Intelligence Platform finds and prioritizes the right accounts, then campaigns turn them into booked meetings."
+      path="/solutions/demand-generation"
+    />
     <Header />
     <section className="pt-32 pb-20 relative">
       <div className="absolute inset-0 bg-grid opacity-30" />
@@ -68,8 +72,10 @@ const DemandGeneration = () => (
             Our Intelligence Platform identifies and prioritizes the right accounts, then multi-channel campaigns turn them into booked meetings.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="/#contact" className="px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5">
-              Launch Campaigns
+            <a href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer" className="px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5">
+              Book Free Strategy Call
             </a>
             <a href="https://wa.me/917620054388?text=Hi%2C%20I%20want%20to%20know%20about%20Demand%20Generation" target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 rounded-lg border border-border text-foreground font-semibold hover:bg-muted/50 transition-all">
               Chat on WhatsApp
@@ -81,7 +87,7 @@ const DemandGeneration = () => (
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto mt-16"
+          className="max-w-xs mx-auto mt-16"
         >
           {results.map((r) => (
             <div key={r.label} className="glass rounded-xl p-5 text-center">
