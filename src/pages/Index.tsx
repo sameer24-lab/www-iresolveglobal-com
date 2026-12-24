@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import PageMeta from "@/components/PageMeta";
 import HeroSection from "@/components/HeroSection";
+import ClientList from "@/components/ClientList";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
@@ -32,6 +33,7 @@ const Index = () => (
     <div className="relative z-10">
       <Header />
       <HeroSection />
+      <ClientList />
       <AboutSection hideStepsOnPhone />
       <ServicesSection />
       <WhyChooseUsSection />

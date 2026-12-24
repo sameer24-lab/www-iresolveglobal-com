@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { TrendingUp } from "lucide-react";
 import Header from "@/components/Header";
 import PageMeta from "@/components/PageMeta";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import ClientList from "@/components/ClientList";
 import CTASection from "@/components/CTASection";
 
 const studies = [
@@ -79,10 +81,20 @@ const CaseStudies = () => (
               </div>
             </motion.div>
           ))}
+          <div className="glass rounded-2xl p-8 md:p-10">
+            <h3 className="font-heading text-xl md:text-2xl font-bold mb-3">An AI Agent That Ranks Sales Accounts</h3>
+            <p className="text-muted-foreground mb-5">
+              Our founder built it for a multinational IT consulting firm. It scores accounts by buying intent, explains why and drafts outreach. This story shows how it works, not sales results.
+            </p>
+            <Link to="/case-studies/account-intent-agent" className="inline-flex items-center min-h-11 font-semibold text-accent hover:underline">
+              Read how it was built
+            </Link>
+          </div>
         </div>
       </div>
     </section>
 
+    <ClientList />
     <CTASection />
     <Footer />
     <FloatingWhatsApp />
