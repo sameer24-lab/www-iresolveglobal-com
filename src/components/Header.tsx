@@ -16,7 +16,7 @@ const navLinks = [
   { label: "Explore Solutions", href: "/#solutions", dropdown: true },
   { label: "For IT Firms", href: "/it-firms" },
   { label: "What We Solve", href: "/#execution" },
-  { label: "Why Choose Us", href: "/#why-us" },
+  { label: "Why Choose Us", href: "/why-choose-us" },
   { label: "Case Studies", href: "/case-studies" },
 ];
 
