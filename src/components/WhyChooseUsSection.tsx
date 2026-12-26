@@ -1,56 +1,23 @@
 import { motion } from "framer-motion";
-import { Zap, Star, Lightbulb, GitBranch, TrendingUp, RefreshCw } from "lucide-react";
+import { FileCheck, UserCheck, Wrench } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const values = [
+const reasons = [
   {
-    icon: Zap,
-    title: "Fast Execution",
-    description:
-      "We move quickly from identifying the problem to taking action—eliminating delays, reducing unnecessary complexity, and ensuring faster progress toward your goals.",
+    icon: UserCheck,
+    title: "You work with the founder",
+    description: "The person on your first call also plans and builds the work.",
   },
   {
-    icon: Star,
-    title: "Accountability Driven",
-    description:
-      "We agree the scope, price and success measures in writing, then tell you plainly how the work is going.",
+    icon: FileCheck,
+    title: "Agreed in writing first",
+    description: "You know the work, the price and how we measure success before we start. There is no long contract.",
   },
   {
-    icon: Lightbulb,
-    title: "Practical Solutions",
-    description:
-      "We focus on real-world solutions that work—designed to solve actual business problems, not just theoretical ideas or presentations.",
+    icon: Wrench,
+    title: "Built, not just advised",
+    description: "You get a tested automation that runs on the tools you already use, not a report.",
   },
-  {
-    icon: GitBranch,
-    title: "Clarity First",
-    description:
-      "We break down complex challenges into clear, actionable steps—giving you direction, confidence, and a structured path forward.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Built for Growth",
-    description:
-      "Every solution we deliver is designed to scale with your business, ensuring long-term growth and sustainable progress.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Flexible Engagement",
-    description:
-      "We adapt our engagement to your needs — whether it's a short-term project, ongoing support, or an automation built from scratch.",
-  },
-];
-
-const scrollingTags = [
-  "Sales Enablement",
-  "Growth Consulting",
-  "Execution Support",
-  "Direct Founder Support",
-  "AI Automation",
-  "Smart Insights",
-  "Customizable Plans",
-  "Intelligent Spending",
-  "Lead Generation",
-  "Operational Excellence",
 ];
 
 const WhyChooseUsSection = () => (
@@ -66,44 +33,33 @@ const WhyChooseUsSection = () => (
           Why <span className="text-gradient">Choose Us</span>?
         </h2>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          We don't just advise—we take ownership, execute with speed, and
-          deliver measurable progress.
+          The person you talk to is the person who builds it.
         </p>
       </motion.div>
 
-      <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
-        {values.map((v, i) => (
+      <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
+        {reasons.map((r, i) => (
           <motion.div
-            key={v.title}
+            key={r.title}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className={`${i > 2 ? "hidden md:block " : ""}glass rounded-2xl p-8 group hover:border-primary/30 transition-all duration-500`}
+            className="glass rounded-2xl p-8"
           >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-              <v.icon className="w-6 h-6 text-primary" />
+            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
+              <r.icon className="w-6 h-6 text-primary" />
             </div>
-            <h3 className="font-heading text-lg font-bold mb-3">{v.title}</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {v.description}
-            </p>
+            <h3 className="font-heading text-lg font-bold mb-3">{r.title}</h3>
+            <p className="text-muted-foreground leading-relaxed">{r.description}</p>
           </motion.div>
         ))}
       </div>
 
-      {/* Scrolling tags */}
-      <div className="relative overflow-hidden">
-        <div className="flex gap-4 animate-scroll-logos">
-          {[...scrollingTags, ...scrollingTags].map((tag, i) => (
-            <span
-              key={i}
-              className="flex-shrink-0 px-5 py-2.5 rounded-full border border-border/50 bg-muted/30 text-sm text-muted-foreground whitespace-nowrap"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+      <div className="text-center">
+        <Link to="/why-choose-us" className="inline-flex items-center min-h-11 font-semibold text-accent hover:underline">
+          See how we work and when we're the right fit
+        </Link>
       </div>
     </div>
   </section>

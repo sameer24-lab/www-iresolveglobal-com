@@ -5,7 +5,6 @@ import ClientList from "@/components/ClientList";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
-import ComparisonSection from "@/components/ComparisonSection";
 import ProcessSection from "@/components/ProcessSection";
 import CTASection from "@/components/CTASection";
 import ContactSection from "@/components/ContactSection";
@@ -37,7 +36,6 @@ const Index = () => (
       <AboutSection hideStepsOnPhone />
       <ServicesSection />
       <WhyChooseUsSection />
-      <ComparisonSection />
       <ProcessSection />
       <CTASection />
       <ContactSection />
