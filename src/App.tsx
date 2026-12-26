@@ -13,6 +13,7 @@ import ITFirms from "./pages/ITFirms.tsx";
 import Blog from "./pages/Blog.tsx";
 import BuyingIntentPost from "./pages/BuyingIntentPost.tsx";
 import AccountIntentStudy from "./pages/AccountIntentStudy.tsx";
+import WhyChooseUs from "./pages/WhyChooseUs.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
           <Route path="/solutions/revenue-engine" element={<Navigate to="/#solutions" replace />} />
           <Route path="/solutions/demand-generation" element={<DemandGeneration />} />
           <Route path="/it-firms" element={<ITFirms />} />
+          <Route path="/why-choose-us" element={<WhyChooseUs />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/case-studies/account-intent-agent" element={<AccountIntentStudy />} />
           <Route path="/blog" element={<Blog />} />
