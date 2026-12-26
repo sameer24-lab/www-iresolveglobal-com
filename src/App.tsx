@@ -12,6 +12,8 @@ import About from "./pages/About.tsx";
 import ITFirms from "./pages/ITFirms.tsx";
 import Blog from "./pages/Blog.tsx";
 import BuyingIntentPost from "./pages/BuyingIntentPost.tsx";
+import QuietProposalPost from "./pages/QuietProposalPost.tsx";
+import FirstAutomationPost from "./pages/FirstAutomationPost.tsx";
 import AccountIntentStudy from "./pages/AccountIntentStudy.tsx";
 import WhyChooseUs from "./pages/WhyChooseUs.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
@@ -35,6 +37,8 @@ const App = () => (
           <Route path="/case-studies/account-intent-agent" element={<AccountIntentStudy />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/which-accounts-to-call-first" element={<BuyingIntentPost />} />
+          <Route path="/blog/when-a-proposal-goes-quiet" element={<QuietProposalPost />} />
+          <Route path="/blog/what-to-automate-first" element={<FirstAutomationPost />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
