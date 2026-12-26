@@ -6,6 +6,18 @@ import PageMeta from "@/components/PageMeta";
 
 const posts = [
   {
+    title: "What to write when a proposal goes quiet",
+    text: "Three short messages for IT firms, when to send each one, and how to avoid the silence next time.",
+    date: "26 December 2026",
+    href: "/blog/when-a-proposal-goes-quiet",
+  },
+  {
+    title: "Which task should a small company automate first?",
+    text: "Count the time, ask three questions, and test the steps by hand before you pay for anything.",
+    date: "26 December 2026",
+    href: "/blog/what-to-automate-first",
+  },
+  {
     title: "Which accounts should sales call first?",
     text: "A simple way for IT consulting firms to spot companies that may be ready to buy, and to explain why.",
     date: "25 December 2026",
