@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Mail, MessageCircle, Calendar, Send, CheckCircle2 } from "lucide-react";
-import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/site";
+import { CALENDLY_URL, CONTACT_FORM_URL, EMAIL, WHATSAPP_URL } from "@/lib/site";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", company: "", phone: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [trap, setTrap] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [activeTab, setActiveTab] = useState<"form" | "calendly">("form");
 
@@ -34,18 +35,36 @@ const ContactSection = () => {
     return errs;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
     const errs = validate();
     setErrors(errs);
-    if (Object.keys(errs).length === 0) {
-      // Build mailto link with form data
-      const subject = encodeURIComponent(`Growth Inquiry from ${form.name.trim()}`);
-      const body = encodeURIComponent(
-        `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\nCompany: ${form.company.trim() || "N/A"}\nPhone: ${form.phone.trim() || "N/A"}\n\nMessage:\n${form.message.trim()}`
-      );
-      window.location.href = `mailto:info@iresolveglobal.com?subject=${subject}&body=${body}`;
-      setSubmitted(true);
+    if (Object.keys(errs).length > 0) return;
+
+    setStatus("sending");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(CONTACT_FORM_URL, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subject: `Website enquiry from ${form.name.trim()}`,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          company: form.company.trim() || "Not given",
+          phone: form.phone.trim() || "Not given",
+          message: form.message.trim(),
+          _gotcha: trap,
+        }),
+        signal: controller.signal,
+      });
+      setStatus(response.ok ? "sent" : "failed");
+    } catch {
+      setStatus("failed");
+    } finally {
+      clearTimeout(timer);
     }
   };
 
@@ -96,24 +115,27 @@ const ContactSection = () => {
             </div>
 
             {activeTab === "form" ? (
-              submitted ? (
+              status === "sent" ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="glass rounded-2xl p-10 text-center"
+                  role="status"
                 >
                   <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" />
-                  <h3 className="font-heading text-xl font-bold mb-2">One More Step</h3>
-                  <p className="text-muted-foreground text-sm mb-4">Your message is ready in your email app. Press send there and we reply within 1 working day. If nothing opened, write to info@iresolveglobal.com.</p>
+                  <h3 className="font-heading text-xl font-bold mb-2">Message Sent</h3>
+                  <p className="text-muted-foreground text-sm mb-4">Thank you. We reply within 1 working day.</p>
                   <button
-                    onClick={() => { setSubmitted(false); setForm({ name: "", email: "", company: "", phone: "", message: "" }); }}
+                    onClick={() => { setStatus("idle"); setForm({ name: "", email: "", company: "", phone: "", message: "" }); }}
                     className="text-sm text-primary hover:underline"
                   >
                     Write another message
                   </button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  {/* Hidden from people. Spam bots fill it in, and Formspree then ignores the message. */}
+                  <input type="text" name="_gotcha" value={trap} onChange={(e) => setTrap(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="contact-name" className="block text-sm font-medium mb-1.5">Full name *</label>
@@ -154,6 +176,7 @@ const ContactSection = () => {
                         onChange={(e) => setForm({ ...form, company: e.target.value })}
                         className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-base"
                       />
+                      {errors.company && <p className="text-destructive text-xs mt-1">{errors.company}</p>}
                     </div>
                     <div>
                       <label htmlFor="contact-phone" className="block text-sm font-medium mb-1.5">Phone number</label>
@@ -179,13 +202,24 @@ const ContactSection = () => {
                     />
                     {errors.message && <p className="text-destructive text-xs mt-1">{errors.message}</p>}
                   </div>
+                  {status === "failed" && (
+                    <p role="alert" className="rounded-lg border border-destructive px-4 py-3 text-sm">
+                      Your message was not sent. Please try again, or write to{" "}
+                      <a href={`mailto:${EMAIL}`} className="font-semibold text-accent underline">{EMAIL}</a>.
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                    disabled={status === "sending"}
+                    className="disabled:opacity-60 disabled:pointer-events-none w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
                   >
                     <Send className="w-5 h-5" />
-                    Continue in Your Email App
+                    {status === "sending" ? "Sending..." : "Send Message"}
                   </button>
+                  <p className="text-xs text-muted-foreground">
+                    We use your details only to answer you. The form is delivered by{" "}
+                    <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Formspree</a>.
+                  </p>
                 </form>
               )
             ) : (
