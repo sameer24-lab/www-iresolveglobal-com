@@ -1,0 +1,9 @@
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+# Every page address opens the app, which then shows the right page.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
