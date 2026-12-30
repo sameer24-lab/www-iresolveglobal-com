@@ -34,6 +34,7 @@ describe("contact form", () => {
       name: "Emma Test",
       email: "emma@example.com",
       message: "Please call me",
+      source: "unknown",
     });
   });
 
