@@ -7,3 +7,6 @@ export const EMAIL = "info@iresolveglobal.com";
 /** Contact form address from the Formspree dashboard. It is public, not a password. */
 const FORMSPREE_FORM_ID = "mwlbynpz";
 export const CONTACT_FORM_URL = `https://formspree.io/f/${FORMSPREE_FORM_ID}`;
+
+/** Website ID from Umami, the visit counter. It is public, not a password. Empty means no counting. */
+export const UMAMI_WEBSITE_ID: string = "defff4c9-490b-477d-9735-de1cbbe9e074";
