@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Mail, MessageCircle, Calendar, Send, CheckCircle2 } from "lucide-react";
 import { CALENDLY_URL, CONTACT_FORM_URL, EMAIL, WHATSAPP_URL } from "@/lib/site";
+import { getVisitSource, track } from "@/lib/tracking";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", company: "", phone: "", message: "" });
@@ -56,11 +57,13 @@ const ContactSection = () => {
           company: form.company.trim() || "Not given",
           phone: form.phone.trim() || "Not given",
           message: form.message.trim(),
+          source: getVisitSource(),
           _gotcha: trap,
         }),
         signal: controller.signal,
       });
       setStatus(response.ok ? "sent" : "failed");
+      if (response.ok) track("enquiry-sent");
     } catch {
       setStatus("failed");
     } finally {
@@ -217,7 +220,7 @@ const ContactSection = () => {
                     {status === "sending" ? "Sending..." : "Send Message"}
                   </button>
                   <p className="text-xs text-muted-foreground">
-                    We use your details only to answer you. The form is delivered by{" "}
+                    We use your details only to answer you. Your message also tells us which post or website brought you here. The form is delivered by{" "}
                     <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Formspree</a>.
                   </p>
                 </form>

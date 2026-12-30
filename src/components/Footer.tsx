@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
+import { UMAMI_WEBSITE_ID } from "@/lib/site";
 
 const Footer = () => (
   <footer className="border-t border-border py-12">
@@ -19,6 +20,12 @@ const Footer = () => (
         </div>
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} iResolve Global. All rights reserved.
+          {UMAMI_WEBSITE_ID && (
+            <>
+              {" "}We count visits with{" "}
+              <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Umami</a>, without cookies.
+            </>
+          )}
         </p>
       </div>
     </div>
