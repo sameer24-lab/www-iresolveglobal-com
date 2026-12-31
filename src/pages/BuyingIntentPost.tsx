@@ -112,7 +112,7 @@ const BuyingIntentPost = () => (
     </ol>
     <p>
       If the spreadsheet helps but takes too long to update, that is the moment to automate it. Then make sure every reply gets a follow-up:{" "}
-      <Link to="/it-firms" className="text-accent font-semibold hover:underline">see how follow-up automation works for IT firms</Link>.
+      <Link to="/it-firms" className="font-medium">see how follow-up automation works for IT firms</Link>.
     </p>
   </ArticleLayout>
 );

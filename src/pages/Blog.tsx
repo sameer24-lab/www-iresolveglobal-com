@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import CallBlock from "@/components/CallBlock";
 import PageMeta from "@/components/PageMeta";
+import "@/components/home/home.css";
 
 const posts = [
   {
@@ -26,32 +27,34 @@ const posts = [
 ];
 
 const Blog = () => (
-  <div className="min-h-screen bg-background flex flex-col">
+  <div className="hm">
     <PageMeta
       title="Blog | iResolve Global"
       description="Practical articles about sales, follow-up and AI automation for IT firms and small organizations."
       path="/blog"
     />
     <Header />
-    <main className="container mx-auto px-4 lg:px-8 pt-28 md:pt-36 pb-20 flex-1">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="font-heading text-4xl md:text-5xl font-bold tracking-tight mb-4">Blog</h1>
-        <p className="text-xl text-muted-foreground mb-12">Practical articles about sales, follow-up and AI automation.</p>
-        <ul className="divide-y divide-border border-y border-border">
+    <main>
+      <section className="hm-open">
+        <h1>Useful before you hire us</h1>
+        <p>Practical articles about sales, follow-up and AI automation.</p>
+      </section>
+      <section className="hm-journal" aria-label="Articles">
+        <ul>
           {posts.map((p) => (
-            <li key={p.href} className="py-8">
-              <h2 className="font-heading text-2xl font-bold mb-2">
-                <Link to={p.href} className="hover:text-accent transition-colors">{p.title}</Link>
-              </h2>
-              <p className="text-muted-foreground mb-3">{p.text}</p>
-              <p className="text-sm text-muted-foreground">{p.date}</p>
+            <li key={p.href}>
+              <p>{p.date}</p>
+              <div>
+                <h2><Link to={p.href}>{p.title}</Link></h2>
+                <p>{p.text}</p>
+              </div>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
+      <CallBlock title="Tell us where work gets stuck." />
     </main>
     <Footer />
-    <FloatingWhatsApp />
   </div>
 );
 
