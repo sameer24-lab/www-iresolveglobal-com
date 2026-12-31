@@ -14,6 +14,44 @@
     <meta name="twitter:description" content="iResolve Global builds AI automation that drafts replies, follows up on open quotes and takes over repetitive work, inside the tools you already use.">
     <meta property="og:image" content="https://iresolveglobal.com/og-image.png">
     <meta name="twitter:image" content="https://iresolveglobal.com/og-image.png">
+    <script id="retry-load">
+      // Just after a publish, this page can arrive before its new files do, which leaves it blank.
+      // Then say so, and load it again after a short wait, at most 5 times.
+      (function () {
+        var waits = [2, 4, 8, 15, 30];
+        var failed = false;
+        window.addEventListener("error", function (e) {
+          var el = e.target;
+          if (el && el.tagName === "SCRIPT" && el.src.indexOf(location.origin + "/assets/") === 0) failed = true;
+        }, true);
+        window.addEventListener("load", function () {
+          // A missing style file gives no error. It is only empty.
+          document.querySelectorAll('link[rel="stylesheet"][href^="/assets/"]').forEach(function (link) {
+            if (!link.sheet || !link.sheet.cssRules.length) failed = true;
+          });
+          var tries = waits.length;
+          try {
+            if (!failed) return sessionStorage.removeItem("load-tries");
+            tries = Number(sessionStorage.getItem("load-tries")) || 0;
+            sessionStorage.setItem("load-tries", String(tries + 1));
+          } catch (e) {
+            // Without storage we cannot count, so never reload in a loop.
+            if (!failed) return;
+            tries = waits.length;
+          }
+          var again = tries < waits.length;
+          var note = document.createElement("p");
+          note.setAttribute("role", "status");
+          note.style.cssText = "position:fixed;inset:0;z-index:99;margin:0;display:grid;place-items:center;padding:24px;text-align:center;background:#0b0b0c;color:#f5f5f6;font:18px/1.5 system-ui,sans-serif";
+          note.textContent = again
+            ? "One moment, the page is loading."
+            : "The page did not load. Please refresh it, or write to info@iresolveglobal.com.";
+          document.body.appendChild(note);
+          if (again) setTimeout(function () { location.reload(); }, waits[tries] * 1000);
+          else try { sessionStorage.removeItem("load-tries"); } catch (e) { /* nothing to clear */ }
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
