@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Calendar, Send, CheckCircle2 } from "lucide-react";
 import { CALENDLY_URL, CONTACT_FORM_URL, EMAIL } from "@/lib/site";
 import { getVisitSource, track } from "@/lib/tracking";
@@ -25,6 +25,12 @@ const ContactPanel = ({ calendarColours = DARK_CALENDAR }: { calendarColours?: s
       }
     }
   }, [activeTab]);
+
+  // The page gets shorter once the form closes, so bring the thank-you box back into view.
+  const sentBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === "sent") sentBox.current?.scrollIntoView?.({ block: "center" });
+  }, [status]);
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -101,9 +107,10 @@ const ContactPanel = ({ calendarColours = DARK_CALENDAR }: { calendarColours?: s
       {activeTab === "form" ? (
         status === "sent" ? (
           <motion.div
+            ref={sentBox}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass rounded-2xl p-10 text-center"
+            className="rounded-2xl border border-border bg-card p-10 text-center text-foreground"
             role="status"
           >
             <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" />
