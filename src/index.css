@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("@/assets/fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -6,47 +12,44 @@
 
 @layer base {
   :root {
-    --background: 222 62% 8%;
-    --foreground: 214 40% 96%;
+    /* Black, white and two greys. Blue comes from the logo and stays small. */
+    --ink: #0a0a0b;
+    --night: #050506;
+    --panel: #111113;
+    --paper: #f6f6f7;
+    --soft: #5b5b63;
+    --mist: #a3a3ad;
+    --edge: clamp(1.25rem, 4vw, 4rem);
 
-    --card: 221 50% 12%;
-    --card-foreground: 214 40% 96%;
+    --background: 240 6% 97%;
+    --foreground: 240 5% 4%;
 
-    --popover: 221 50% 12%;
-    --popover-foreground: 214 40% 96%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 5% 4%;
 
-    --primary: 213 100% 60%;
-    --primary-foreground: 222 60% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 5% 4%;
 
-    --secondary: 220 38% 17%;
-    --secondary-foreground: 214 35% 92%;
+    --primary: 240 5% 4%;
+    --primary-foreground: 0 0% 100%;
 
-    --muted: 220 40% 14%;
-    --muted-foreground: 215 24% 69%;
+    --secondary: 240 5% 92%;
+    --secondary-foreground: 240 5% 4%;
 
-    --accent: 190 95% 55%;
-    --accent-foreground: 222 60% 6%;
+    --muted: 240 5% 92%;
+    --muted-foreground: 240 4% 37%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: 240 5% 4%;
+    --accent-foreground: 0 0% 100%;
 
-    --border: 218 36% 22%;
-    --input: 218 36% 22%;
-    --ring: 213 100% 60%;
+    --destructive: 0 74% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.75rem;
+    --border: 240 5% 82%;
+    --input: 240 4% 55%;
+    --ring: 240 5% 4%;
 
-    --glow: 213 100% 60%;
-    --glow-secondary: 190 95% 55%;
-
-    --sidebar-background: 222 52% 8%;
-    --sidebar-foreground: 214 40% 96%;
-    --sidebar-primary: 213 100% 60%;
-    --sidebar-primary-foreground: 222 60% 6%;
-    --sidebar-accent: 220 38% 17%;
-    --sidebar-accent-foreground: 214 35% 92%;
-    --sidebar-border: 218 36% 22%;
-    --sidebar-ring: 213 100% 60%;
+    --radius: 0rem;
   }
 }
 
@@ -59,6 +62,11 @@
     @apply bg-background text-foreground font-body antialiased;
   }
 
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -66,36 +74,54 @@
 
 @layer utilities {
   .glass {
-    @apply bg-card/40 backdrop-blur-xl border border-border/50;
-  }
-
-  .glow-primary {
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 60px hsl(var(--primary) / 0.1);
-  }
-
-  .glow-accent {
-    box-shadow: 0 0 20px hsl(var(--accent) / 0.3), 0 0 60px hsl(var(--accent) / 0.1);
+    background: #fff;
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-  }
-
-  .bg-gradient-radial {
-    background: radial-gradient(ellipse at center, hsl(var(--primary) / 0.15) 0%, transparent 70%);
-  }
-
-  .bg-grid {
-    background-image: 
-      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
-    background-size: 60px 60px;
+    color: inherit;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Header */
+.hm-header, .hm-footer { font-family: "Instrument Sans", system-ui, sans-serif; font-size: 1rem; line-height: 1.5; }
+.hm-header { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; height: 4.5rem; padding: 0 var(--edge); background: var(--paper); color: var(--ink); transition: background-color 0.35s, color 0.35s; }
+.hm-header[data-dark] { background: var(--night); color: #f5f5f6; }
+.hm-logo { display: flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; font-weight: 600; letter-spacing: -0.02em; font-size: 1.1875rem; }
+.hm-header nav { display: flex; align-items: center; gap: clamp(1.1rem, 2.2vw, 2.25rem); }
+.hm-header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; transition: opacity 0.2s; }
+.hm-header nav:hover a:not(:hover) { opacity: 0.55; }
+.hm-header .hm-nav-call { min-height: 2.5rem; padding: 0 1.1rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 500; }
+.hm-header[data-dark] .hm-nav-call { background: #f5f5f6; color: var(--ink); }
+.hm-menu-button { display: none; min-width: 4rem; min-height: 2.75rem; text-align: right; }
+
+.hm-logo img { width: auto; height: 2.6rem; }
+
+/* Footer */
+.hm-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: center; padding: 3rem var(--edge); background: var(--night); color: var(--mist); }
+.hm-footer .hm-logo { width: 100%; margin-bottom: 0.5rem; color: #f5f5f6; font-size: 1.5rem; }
+.hm-footer .hm-logo img { height: 4rem; }
+.hm-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.hm-footer nav a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+.hm-footer a:hover { color: #fff; }
+.hm-footer p a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+@media (max-width: 900px), (max-aspect-ratio: 17/20) {
+  .hm-menu-button { display: block; z-index: 2; }
+  .hm-logo { z-index: 2; }
+  .hm-header nav { position: fixed; inset: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.25rem; padding: 5rem var(--edge) 2rem; background: var(--night); color: #f5f5f6; visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+  .hm-header[data-open] { background: var(--night); color: #f5f5f6; }
+  .hm-header[data-open] nav { visibility: visible; opacity: 1; }
+  .hm-header nav a { min-height: 3.5rem; font-size: 1.9rem; letter-spacing: -0.03em; }
+  .hm-header .hm-nav-call, .hm-header[data-dark] .hm-nav-call { min-height: 3.25rem; margin-top: 1.5rem; padding: 0 1.6rem; font-size: 1.0625rem; letter-spacing: 0; background: #f5f5f6; color: var(--ink); }
 }

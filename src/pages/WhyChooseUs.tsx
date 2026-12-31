@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import CallBlock from "@/components/CallBlock";
 import PageMeta from "@/components/PageMeta";
 import ClientList from "@/components/ClientList";
-import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/site";
+import { CALENDLY_URL } from "@/lib/site";
+import "@/components/home/home.css";
 
 const agreed = [
   { label: "The work", text: "What we will build, and what is not included" },
@@ -51,7 +52,6 @@ const options = [
     title: "Work with iResolve Global",
     good: "You know which repetitive task is costing you time, and you want it automated soon.",
     think: "We are a small, founder-led company. We take on work we can finish well.",
-    ours: true,
   },
 ];
 
@@ -62,14 +62,8 @@ const notFit = [
   "Nobody on your side has time to give access and feedback",
 ];
 
-const mainButton =
-  "inline-flex items-center justify-center px-6 py-4 rounded-lg bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const secondButton =
-  "inline-flex items-center justify-center px-6 py-4 rounded-lg border border-border bg-card/60 font-bold hover:border-primary/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const textLink = "inline-flex items-center min-h-11 font-semibold text-accent hover:underline";
-
 const WhyChooseUs = () => (
-  <div className="min-h-screen bg-background">
+  <div className="hm">
     <PageMeta
       title="Why Choose Us | iResolve Global"
       description="Work directly with the founder who builds your automation. The work, price and success measure are agreed in writing first, with no long contract."
@@ -77,112 +71,76 @@ const WhyChooseUs = () => (
     />
     <Header />
     <main>
-      <section className="pt-28 md:pt-36 pb-20">
-        <div className="container mx-auto px-4 lg:px-8 grid lg:grid-cols-[1.08fr_.92fr] gap-12 lg:gap-16 items-center">
-          <div>
-            <p className="text-sm font-semibold text-accent mb-5">Why choose iResolve Global</p>
-            <h1 className="font-heading text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.08] tracking-tight mb-6 text-balance">
-              The person you talk to is the person who builds it.
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-xl mb-9">
-              We automate the repetitive work that slows down IT firms and small organizations. You deal with the founder from the first call to launch.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={mainButton}>
-                Book Free Strategy Call
-              </a>
-              <Link to="/case-studies" className={secondButton}>See Our Work</Link>
-            </div>
+      <section className="hm-open">
+        <h1>The person you talk to is the person who builds it.</h1>
+        <div>
+          <p>We automate the repetitive work that slows down IT firms and small organizations. You deal with the founder from the first call to launch.</p>
+          <div className="hm-actions">
+            <a className="hm-button" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a free call</a>
+            <Link className="hm-quiet" to="/case-studies">See our work</Link>
           </div>
+        </div>
+      </section>
 
-          <div className="rounded-2xl border border-border bg-card overflow-hidden">
-            <h2 className="font-semibold px-5 py-4 border-b border-border">Agreed in writing before we start</h2>
-            <dl className="divide-y divide-border">
-              {agreed.map((item) => (
-                <div key={item.label} className="px-5 py-4 sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
-                  <dt className="font-semibold">{item.label}</dt>
-                  <dd className="text-muted-foreground">{item.text}</dd>
-                </div>
+      <section className="hm-flow" data-tone="dark">
+        <h2>Agreed in writing before we start</h2>
+        <dl>
+          {agreed.map((a) => (
+            <div key={a.label}><dt>{a.label}</dt><dd>{a.text}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="hm-work">
+        <h2>What you can expect from us</h2>
+        <ul>
+          {reasons.map((r) => (
+            <li key={r.title}><h3>{r.title}</h3><p>{r.text}</p></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="hm-compare">
+        <h2>Three ways to get it done</h2>
+        <p>We are not the best choice for everyone. This may help you decide.</p>
+        <div className="hm-compare-table">
+          <table>
+            <thead>
+              <tr><td /><th scope="col">Good choice when</th><th scope="col">Think about</th></tr>
+            </thead>
+            <tbody>
+              {options.map((o) => (
+                <tr key={o.title}><th scope="row">{o.title}</th><td>{o.good}</td><td>{o.think}</td></tr>
               ))}
-            </dl>
-          </div>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section className="py-20 bg-card border-y border-border">
-        <div className="container mx-auto px-4 lg:px-8 grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-balance">What you can expect from us</h2>
-          <div className="divide-y divide-border">
-            {reasons.map((r) => (
-              <div key={r.title} className="py-6 first:pt-0 last:pb-0">
-                <h3 className="font-heading text-xl font-bold mb-2">{r.title}</h3>
-                <p className="text-muted-foreground">{r.text}</p>
-              </div>
-            ))}
-          </div>
+      <section className="hm-price">
+        <h2>When we are not the right fit</h2>
+        <div className="hm-wide">
+          <ul>{notFit.map((item) => <li key={item}>{item}</li>)}</ul>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="container mx-auto px-4 lg:px-8">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">Three ways to get it done</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mb-10">We are not the best choice for everyone. This may help you decide.</p>
-          <div className="grid lg:grid-cols-3 gap-5">
-            {options.map((o) => (
-              <div key={o.title} className={`rounded-xl border bg-card p-6 ${o.ours ? "border-primary" : "border-border"}`}>
-                <h3 className="font-heading text-xl font-bold mb-5">{o.title}</h3>
-                <p className="font-semibold mb-1">Good choice when</p>
-                <p className="text-muted-foreground mb-5">{o.good}</p>
-                <p className="font-semibold mb-1">Think about</p>
-                <p className="text-muted-foreground">{o.think}</p>
-              </div>
-            ))}
-          </div>
+      <section className="hm-proof" data-tone="dark">
+        <h2><span className="hm-number">3×</span> the sales pipeline, for a SaaS company</h2>
+        <div className="hm-proof-text">
+          <p>It grew after we set up its outreach and CRM.</p>
+          <Link to="/case-studies">See the SaaS case study</Link>
+          <p>Our founder also built an AI agent for a multinational IT consulting firm. It scores sales accounts and explains each score.</p>
+          <Link to="/case-studies/account-intent-agent">Read how it was built</Link>
         </div>
+        <ClientList />
       </section>
 
-      <section className="py-20 bg-card border-y border-border">
-        <div className="container mx-auto px-4 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16">
-          <div>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6">Work you can look at</h2>
-            <p className="text-muted-foreground mb-2">
-              A SaaS company grew its sales pipeline 3× after we set up its outreach and CRM.
-            </p>
-            <Link to="/case-studies" className={textLink}>See the SaaS case study</Link>
-            <p className="text-muted-foreground mt-5 mb-2">
-              Our founder built an AI agent for a multinational IT consulting firm. It scores sales accounts and explains each score.
-            </p>
-            <Link to="/case-studies/account-intent-agent" className={textLink}>Read how it was built</Link>
-          </div>
-          <div>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6">When we are not the right fit</h2>
-            <ul className="list-disc pl-5 space-y-3 text-muted-foreground marker:text-primary">
-              {notFit.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <ClientList />
-
-      <section className="py-20 bg-card border-t border-border text-center">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">Tell us about one task you want to stop doing by hand</h2>
-          <p className="text-lg text-muted-foreground mb-9">
-            In a free 30-minute call, we'll look at how it works today and tell you if automating it makes sense. No pitch, just a real conversation.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={mainButton}>
-              Book Free Strategy Call
-            </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={secondButton}>Chat on WhatsApp</a>
-          </div>
-          <p className="text-sm text-muted-foreground mt-5">We reply within 1 working day.</p>
-        </div>
-      </section>
+      <CallBlock
+        title="Tell us about one task you want to stop doing by hand"
+        text="In a free 30-minute call, we'll look at how it works today and tell you if automating it makes sense. No pitch, just a real conversation."
+      />
     </main>
     <Footer />
-    <FloatingWhatsApp />
   </div>
 );
 

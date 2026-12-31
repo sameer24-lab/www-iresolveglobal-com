@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import ContactSection from "@/components/ContactSection";
+import ContactPanel from "@/components/ContactPanel";
 
 const fetchMock = vi.fn();
 
@@ -17,7 +17,7 @@ describe("contact form", () => {
     vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
     vi.stubGlobal("fetch", fetchMock);
     fetchMock.mockReset();
-    render(<ContactSection />);
+    render(<ContactPanel />);
   });
   afterEach(() => {
     cleanup();

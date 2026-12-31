@@ -98,7 +98,7 @@ const FirstAutomationPost = () => (
     </p>
     <p>
       If new enquiries are at the top of your list too,{" "}
-      <Link to="/it-firms" className="text-accent font-semibold hover:underline">see how we automate follow-up for IT firms</Link>.
+      <Link to="/it-firms" className="font-medium">see how we automate follow-up for IT firms</Link>.
     </p>
   </ArticleLayout>
 );

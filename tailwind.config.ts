@@ -13,9 +13,10 @@ export default {
       },
     },
     extend: {
+      fontWeight: { semibold: "500", bold: "500" },
       fontFamily: {
-        heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        body: ['"Inter"', 'system-ui', 'sans-serif'],
+        heading: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        body: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -65,6 +66,8 @@ export default {
         },
       },
       borderRadius: {
+        xl: "0",
+        "2xl": "0",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",

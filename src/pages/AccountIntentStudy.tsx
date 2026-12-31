@@ -47,7 +47,7 @@ const AccountIntentStudy = () => (
     </p>
     <p>
       Want to try the idea without any software?{" "}
-      <Link to="/blog/which-accounts-to-call-first" className="text-accent font-semibold hover:underline">Read our simple scoring method</Link>.
+      <Link to="/blog/which-accounts-to-call-first" className="font-medium">Read our simple scoring method</Link>.
     </p>
   </ArticleLayout>
 );

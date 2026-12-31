@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import ArticleLayout from "@/components/ArticleLayout";
 
 const Message = ({ subject, children }: { subject: string; children: ReactNode }) => (
-  <figure className="mb-6 rounded-xl border border-border bg-card overflow-hidden">
+  <figure className="mb-6 rounded-xl border border-border bg-card overflow-hidden border-0">
     <figcaption className="px-5 py-3 border-b border-border text-base">
       <span className="text-muted-foreground">Subject: </span>
       <span className="font-semibold">{subject}</span>
@@ -96,7 +96,7 @@ const QuietProposalPost = () => (
     <p>Look at it every Monday. Every open proposal needs a next date or a decision to close it.</p>
     <p>
       If the list is long and dates get missed, software can watch the dates and prepare the drafts, while a person still approves each message.{" "}
-      <Link to="/it-firms" className="text-accent font-semibold hover:underline">See how that works for IT firms</Link>.
+      <Link to="/it-firms" className="font-medium">See how that works for IT firms</Link>.
     </p>
   </ArticleLayout>
 );
